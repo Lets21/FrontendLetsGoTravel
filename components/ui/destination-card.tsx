@@ -56,7 +56,7 @@ export function DestinationCard({ destination: d }: DestinationCardProps) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className={cn("relative block w-full overflow-hidden bg-stone-200 text-left", hasCover ? "aspect-[4/5]" : "aspect-[5/4]")}
+          className={cn("relative block aspect-[5/2] w-full overflow-hidden bg-stone-200 text-left", hasCover ? "sm:aspect-[4/5]" : "sm:aspect-[5/4]")}
           aria-label={`Ver detalles de ${d.name}`}
         >
           {!loaded && <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-stone-200 to-stone-300" />}
@@ -68,7 +68,7 @@ export function DestinationCard({ destination: d }: DestinationCardProps) {
             onLoad={() => setLoaded(true)}
             className={cn(
               "h-full w-full object-cover transition-all duration-1000 ease-out group-hover:scale-[1.06]",
-              !hasCover && "object-top",
+              hasCover ? "object-[50%_62%]" : "object-center",
               loaded ? "opacity-100" : "opacity-0"
             )}
           />
@@ -76,14 +76,14 @@ export function DestinationCard({ destination: d }: DestinationCardProps) {
           <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
           {hasCover && (
             <>
-              <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-black/0" />
-              <span className="absolute inset-x-5 bottom-5 text-white">
-                <span className="block text-sm font-semibold opacity-90">{country}</span>
-                <span className="block font-display text-3xl leading-tight">{d.name}</span>
+              <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-black/0 max-sm:hidden" />
+              <span className="absolute inset-x-4 bottom-3 text-white max-sm:hidden sm:inset-x-5 sm:bottom-5">
+                <span className="block text-xs font-semibold opacity-90 sm:text-sm">{country}</span>
+                <span className="block font-display text-xl leading-tight sm:text-3xl">{d.name}</span>
               </span>
             </>
           )}
-          <span className="absolute bottom-4 right-4 flex translate-y-3 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="absolute bottom-4 right-4 flex max-sm:hidden translate-y-3 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             Ver detalles <ArrowRight size={15} />
           </span>
         </button>
@@ -96,9 +96,9 @@ export function DestinationCard({ destination: d }: DestinationCardProps) {
           }}
           aria-pressed={fav}
           aria-label={fav ? "Quitar de favoritos" : "Guardar en favoritos"}
-          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition-transform duration-300 hover:scale-110 active:scale-90"
+          className="absolute right-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition-transform duration-300 hover:scale-110 active:scale-90 sm:right-3 sm:top-3 sm:h-11 sm:w-11"
         >
-          <Heart size={20} className={cn("transition-all duration-300", fav && "scale-110 fill-red-500 text-red-500")} />
+          <Heart size={16} className={cn("transition-all duration-300", fav && "scale-110 fill-red-500 text-red-500")} />
           {burst > 0 && (
             <span key={burst} className="heart-burst pointer-events-none absolute inset-0" aria-hidden="true">
               {BURST.map(([tx, ty], i) => (
@@ -111,7 +111,7 @@ export function DestinationCard({ destination: d }: DestinationCardProps) {
         </button>
 
         {/* Contenido */}
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-5">
           <div className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-stone-500">
             <MapPin size={14} className="text-gold-600" />
             <span className="truncate">{country || "Destino internacional"}</span>
@@ -121,32 +121,32 @@ export function DestinationCard({ destination: d }: DestinationCardProps) {
               </span>
             )}
           </div>
-          <h3 className="mb-3 line-clamp-2 font-display text-2xl leading-tight text-ink">{d.name}</h3>
+          <h3 className="mb-1.5 line-clamp-2 font-display text-lg leading-tight text-ink sm:mb-3 sm:text-2xl">{d.name}</h3>
 
           {includes.length > 0 && (
-            <ul className="mb-4 flex flex-wrap gap-1.5">
-              {includes.map((inc) => (
-                <li key={inc} className="flex items-center gap-1 rounded-full border border-stone-200 px-2.5 py-1 text-xs font-semibold text-stone-600">
+            <ul className="mb-2.5 flex flex-wrap gap-1.5 sm:mb-4">
+              {includes.map((inc, i) => (
+                <li key={inc} className={cn("items-center gap-1 rounded-full border border-stone-200 px-2.5 py-0.5 text-xs font-semibold text-stone-600 sm:py-1", i > 2 ? "hidden sm:flex" : "flex")}>
                   <Check size={12} className="text-gold-600" /> {inc}
                 </li>
               ))}
             </ul>
           )}
 
-          <div className="mt-auto flex items-end justify-between gap-3 border-t border-stone-100 pt-4">
+          <div className="mt-auto flex items-end justify-between gap-3 border-t border-stone-100 pt-2.5 sm:pt-4">
             <div>
-              <p className="text-xs text-stone-500">Desde</p>
-              <p className="text-2xl font-extrabold text-ink">{money(d.price)}</p>
-              <p className="text-xs font-bold text-gold-800">o {monthly(d.price)}/mes · 12 cuotas</p>
+              <p className="text-[11px] text-stone-500 sm:text-xs">Desde</p>
+              <p className="text-lg font-extrabold leading-tight text-ink sm:text-2xl">{money(d.price)}</p>
+              <p className="text-[11px] font-bold text-gold-800 sm:text-xs">o {monthly(d.price)}/mes · 12 cuotas</p>
             </div>
             <a
               href={whatsappLink(packageMessage(d))}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Cotizar ${d.name} por WhatsApp`}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-all duration-300 hover:scale-105 hover:bg-[#25D366] hover:text-[#0B2E17]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink sm:h-12 sm:w-12 text-white transition-all duration-300 hover:scale-105 hover:bg-[#25D366] hover:text-[#0B2E17]"
             >
-              <MessageCircle size={20} />
+              <MessageCircle size={18} />
             </a>
           </div>
         </div>

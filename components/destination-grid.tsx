@@ -171,7 +171,7 @@ export function DestinationGrid() {
       {error ? (
         <p className="rounded-3xl bg-white p-10 text-center text-stone-600">No pudimos cargar los paquetes. Intenta de nuevo en unos minutos.</p>
       ) : loading ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="overflow-hidden rounded-3xl bg-white">
               <div className="aspect-[5/4] animate-pulse bg-stone-200" />
@@ -206,7 +206,7 @@ export function DestinationGrid() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {list.map((d, i) => (
             <Reveal key={d._id} delay={(i % 4) * 90} className="h-full">
               <DestinationCard destination={d} />
