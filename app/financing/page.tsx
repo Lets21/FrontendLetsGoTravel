@@ -22,7 +22,7 @@ export default function FinancingPage() {
         title="Viaja ahora,"
         accent="paga después"
         subtitle="Opciones de financiamiento flexibles para hacer realidad tus vacaciones soñadas"
-        image="https://images.pexels.com/photos/6694543/pexels-photo-6694543.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        image="https://images.pexels.com/photos/5007457/pexels-photo-5007457.jpeg?auto=compress&cs=tinysrgb&w=1920"
       />
 
       {/* Intro Section */}
@@ -81,10 +81,10 @@ export default function FinancingPage() {
               </Button>
             </div>
             
-            <div className="order-1 lg:order-2 relative h-[400px] rounded-lg overflow-hidden shadow-xl">
+            <div className="relative order-1 h-[320px] overflow-hidden rounded-lg shadow-xl lg:order-2">
               <Image
-                src="https://images.pexels.com/photos/3943882/pexels-photo-3943882.jpeg"
-                alt="Travel financing"
+                src="https://images.pexels.com/photos/7009465/pexels-photo-7009465.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Globo y pasaporte listos para viajar"
                 fill
                 className="object-cover"
               />

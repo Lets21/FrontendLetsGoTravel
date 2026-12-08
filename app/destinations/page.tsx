@@ -20,7 +20,7 @@ export default function DestinationsPage() {
         title="¿A dónde te"
         accent="llevamos?"
         subtitle="Filtra por región, presupuesto o duración y guarda tus favoritos. Todos los precios son por persona."
-        image="https://images.pexels.com/photos/1271619/pexels-photo-1271619.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        image="https://images.pexels.com/photos/16511642/pexels-photo-16511642.jpeg?auto=compress&cs=tinysrgb&w=1920"
       />
 
       <section id="paquetes" className="scroll-mt-20 py-12 md:py-16">

@@ -96,59 +96,22 @@ export function HeroSection() {
           </div>
         ))
       )}
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/10 to-ink/95" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
-
-      {/* Avión que cruza el hero */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        <path
-          id="ruta-avion"
-          d="M-60 640 C 300 420, 620 520, 900 300 S 1300 120, 1520 160"
-          fill="none"
-          stroke="rgba(233,203,107,.55)"
-          strokeWidth="2.5"
-          strokeDasharray="2 14"
-          strokeLinecap="round"
-          className="dash-flow"
-        />
-        <g>
-          <circle r="22" fill="rgba(212,175,55,.18)" />
-          <path d="M-16 0 L16 -2 L20 0 L16 2 Z M2 -1 L-6 -14 L-1 -14 L9 -1 Z M2 1 L-6 14 L-1 14 L9 1 Z M-12 -1 L-16 -7 L-13 -7 L-8 -1 Z M-12 1 L-16 7 L-13 7 L-8 1 Z" fill="#FFFFFF" />
-          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-            <mpath href="#ruta-avion" />
-          </animateMotion>
-        </g>
-      </svg>
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/5 to-ink/90" />
 
       {/* Contenido */}
-      <div className="container relative z-10 mx-auto flex flex-1 flex-col justify-end px-4 pb-10 pt-32 md:pb-14">
-        <p className="mb-5 inline-flex w-fit animate-fade-up items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#25D366]" />
-          </span>
-          Asesores en línea · respuesta en minutos
-        </p>
-
-        <h1 className="max-w-4xl animate-fade-up font-display text-5xl leading-[1.02] tracking-tight [animation-delay:150ms] sm:text-6xl md:text-7xl lg:text-8xl">
-          El mundo te espera.{" "}
-          <em className="block italic text-gold-300">Nosotros lo organizamos.</em>
+      <div className="container relative z-10 mx-auto flex flex-1 flex-col items-center justify-end px-4 pb-8 pt-28 text-center md:pb-12">
+        <h1 className="max-w-3xl animate-fade-up font-display text-3xl leading-tight tracking-tight [animation-delay:150ms] sm:text-4xl md:text-5xl">
+          Tu próximo viaje, hecho a tu medida
         </h1>
 
-        <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-white/85 [animation-delay:300ms] md:text-xl">
-          Paquetes a tu medida con vuelos, hotel, visas, seguro y traslados. Viaja ahora y paga en
-          cuotas con tu banco.
+        <p className="mt-3 max-w-xl animate-fade-up text-base leading-relaxed text-white/85 [animation-delay:300ms] md:text-lg">
+          Vuelos, hotel, visas, seguro y traslados. Paga en cuotas con tu banco.
         </p>
 
         {/* Buscador */}
         <form
           onSubmit={search}
-          className="mt-10 grid max-w-4xl animate-fade-up gap-2 rounded-3xl bg-white/95 p-2.5 text-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,.7)] backdrop-blur [animation-delay:450ms] sm:grid-cols-[1fr_1fr_auto]"
+          className="mt-7 grid w-full max-w-4xl animate-fade-up gap-2 text-left rounded-3xl bg-white/95 p-2.5 text-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,.7)] backdrop-blur [animation-delay:450ms] sm:grid-cols-[1fr_1fr_auto]"
         >
           <label className="flex flex-col rounded-2xl px-4 py-2.5 transition-colors hover:bg-stone-100">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-stone-500">¿A dónde?</span>
@@ -189,14 +152,14 @@ export function HeroSection() {
       </div>
 
       {/* Barra de confianza */}
-      <div className="relative z-10 border-t border-white/15 bg-ink/40 backdrop-blur-sm">
-        <div className="container mx-auto grid grid-cols-2 gap-6 px-4 py-6 md:grid-cols-4">
+      <div className="relative z-10 border-t border-white/15 bg-ink/50 backdrop-blur-sm">
+        <div className="container mx-auto grid grid-cols-2 gap-x-6 gap-y-3 px-4 py-4 md:grid-cols-4 lg:pr-48">
           {TRUST.map((t, i) => (
-            <div key={t.big} className="animate-fade-up" style={{ animationDelay: `${600 + i * 100}ms` }}>
-              <p className="font-display text-3xl text-gold-300 md:text-4xl">
+            <div key={t.big} className="flex animate-fade-up items-baseline gap-2" style={{ animationDelay: `${600 + i * 100}ms` }}>
+              <span className="whitespace-nowrap font-display text-xl text-gold-300 md:text-2xl">
                 <CountUp value={t.big} delay={600 + i * 100} />
-              </p>
-              <p className="text-sm text-white/75">{t.small}</p>
+              </span>
+              <span className="text-xs leading-tight text-white/75 md:text-sm">{t.small}</span>
             </div>
           ))}
         </div>

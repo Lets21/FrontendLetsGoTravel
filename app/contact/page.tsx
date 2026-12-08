@@ -20,7 +20,7 @@ export default function ContactPage() {
         title="Hablemos de tu"
         accent="próximo viaje"
         subtitle="Estamos aquí para ayudarte a planificar el viaje perfecto"
-        image="https://images.pexels.com/photos/5384428/pexels-photo-5384428.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        image="https://images.pexels.com/photos/8828584/pexels-photo-8828584.jpeg?auto=compress&cs=tinysrgb&w=1920"
       />
 
       {/* Contact Section */}

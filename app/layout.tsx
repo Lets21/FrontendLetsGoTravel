@@ -1,20 +1,21 @@
 // app/layout.tsx
 import './globals.css';
 import type { Metadata } from 'next';
-import { DM_Serif_Display, Manrope } from 'next/font/google';
+import { Red_Hat_Display, Figtree } from 'next/font/google';
 
 import { cn } from '@/lib/utils';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { TravelGuide } from '@/components/mascot/travel-guide';
 
-const sans = Manrope({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const display = DM_Serif_Display({
+// Títulos: Red Hat Display (geométrica y cálida). Texto: Figtree (clara y amigable).
+const sans = Figtree({ subsets: ['latin'], variable: '--font-sans', display: 'swap', adjustFontFallback: false });
+const display = Red_Hat_Display({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
+  weight: ['700', '800', '900'],
   variable: '--font-display',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 // === Ajusta si tu dominio cambia ===

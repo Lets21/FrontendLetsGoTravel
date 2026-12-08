@@ -16,7 +16,7 @@ export default function ServicesPage() {
         title="Nuestros"
         accent="servicios"
         subtitle="Soluciones de viaje integrales diseñadas para que tu experiencia sea fluida e inolvidable"
-        image="https://images.pexels.com/photos/4064827/pexels-photo-4064827.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        image="https://images.pexels.com/photos/7368311/pexels-photo-7368311.jpeg?auto=compress&cs=tinysrgb&w=1920"
       />
 
       {/* Services Overview */}

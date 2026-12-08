@@ -16,7 +16,8 @@ export default function AboutPage() {
         title="Sobre"
         accent="nosotros"
         subtitle="Nos apasiona crear experiencias de viaje inolvidables"
-        image="https://images.pexels.com/photos/4553618/pexels-photo-4553618.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        position="center 88%"
+        image="https://images.pexels.com/photos/6125822/pexels-photo-6125822.jpeg?auto=compress&cs=tinysrgb&w=1920"
       />
 
       {/* Our Story */}
@@ -58,10 +59,10 @@ Lets Go Travel & SS – Cree. Crea. Crece.
 
             </div>
             
-            <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl">
+            <div className="relative h-[360px] overflow-hidden rounded-lg shadow-xl">
               <Image
-                src="https://images.pexels.com/photos/5157169/pexels-photo-5157169.jpeg"
-                alt="Travel consultation"
+                src="https://images.pexels.com/photos/9943048/pexels-photo-9943048.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Viajeros disfrutando un paisaje de montaña"
                 fill
                 className="object-cover"
               />
