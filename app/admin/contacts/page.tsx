@@ -29,6 +29,11 @@ export default function ContactsAdminPage() {
             Authorization: `Bearer ${token}`,
           },
         });
+        if (res.status === 401) {
+          localStorage.removeItem("adminToken");
+          window.location.href = "/admin/login";
+          return;
+        }
         const data = await res.json();
         setContacts(data.sort((a: Contact, b: Contact) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
       } catch (error) {

@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MapPin, Mail, Video, Package } from "lucide-react";
+import { MapPin, Mail, Video, Package, PlaneTakeoff } from "lucide-react";
 
 const links = [
   { href: "/admin/destinations", label: "Destinos", icon: <MapPin size={18}/> },
   { href: "/admin/contacts", label: "Contactos", icon: <Mail size={18}/> },
+  { href: "/admin/checkins", label: "Check-ins", icon: <PlaneTakeoff size={18}/> },
   { href: "/admin/hero-video", label: "Video Principal", icon: <Video size={18}/> },
 ];
 
