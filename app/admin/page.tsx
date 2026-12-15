@@ -63,17 +63,17 @@ export default function AdminPanel() {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-0 sm:p-6">
       <h1 className="text-2xl font-bold">Panel de Administración</h1>
       
       <div className="mt-4">
-        <input type="text" placeholder="Token JWT" className="border p-2" onChange={e => setToken(e.target.value)} />
+        <input type="text" placeholder="Token JWT" className="w-full border p-2 sm:w-auto" onChange={e => setToken(e.target.value)} />
       </div>
 
       <form onSubmit={handleSubmit} className="mt-4 space-y-2">
-        <input type="text" placeholder="Nombre" className="border p-2" onChange={e => setFormData({ ...formData, name: e.target.value })} />
-        <input type="text" placeholder="Descripción" className="border p-2" onChange={e => setFormData({ ...formData, description: e.target.value })} />
-        <input type="number" placeholder="Precio" className="border p-2" onChange={e => setFormData({ ...formData, price: e.target.value })} />
+        <input type="text" placeholder="Nombre" className="w-full border p-2 sm:w-auto" onChange={e => setFormData({ ...formData, name: e.target.value })} />
+        <input type="text" placeholder="Descripción" className="w-full border p-2 sm:w-auto" onChange={e => setFormData({ ...formData, description: e.target.value })} />
+        <input type="number" placeholder="Precio" className="w-full border p-2 sm:w-auto" onChange={e => setFormData({ ...formData, price: e.target.value })} />
         {/* Aquí NO CAMBIA, TypeScript ya no se quejará */}
         <input
           type="file"
@@ -84,7 +84,7 @@ export default function AdminPanel() {
             })
           }
         />
-        <button type="submit" className="bg-blue-500 text-white px-4 py-2">Crear</button>
+        <button type="submit" className="w-full bg-blue-500 px-4 py-2 text-white sm:w-auto">Crear</button>
       </form>
 
       <h2 className="text-xl font-bold mt-8">Lista de destinos</h2>

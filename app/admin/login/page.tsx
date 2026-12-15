@@ -48,7 +48,7 @@ export default function AdminLoginPage() {
 
       {/* Card principal */}
       <div className="relative w-full max-w-md">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-2xl p-8">
+        <div className="bg-white border border-gray-200 rounded-xl shadow-2xl p-5 sm:p-8">
           {/* Header */}
           <div className="text-center mb-8">
             <div className="mx-auto w-16 h-16 mb-6 bg-slate-800 rounded-xl flex items-center justify-center shadow-lg">

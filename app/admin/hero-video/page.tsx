@@ -97,8 +97,8 @@ export default function AdminHeroVideoPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
-      <div className="bg-slate-800 rounded-lg p-6 text-white">
-        <div className="flex items-center justify-between">
+      <div className="bg-slate-800 rounded-lg p-4 text-white sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold mb-1">Video Principal</h1>
             <p className="text-slate-200 text-sm">Gestiona el video hero de tu página principal</p>
@@ -148,7 +148,7 @@ export default function AdminHeroVideoPage() {
           <p className="text-gray-600 mt-1 text-sm">Formatos soportados: MP4, WEBM • Tamaño máximo: 100MB</p>
         </div>
 
-        <form onSubmit={handleUpload} className="p-6">
+        <form onSubmit={handleUpload} className="p-4 sm:p-6">
           <div className="space-y-4">
             {/* Drag and drop area */}
             <div className="relative">
@@ -218,7 +218,7 @@ export default function AdminHeroVideoPage() {
             )}
             
             {/* Action buttons */}
-            <div className="flex gap-3 pt-3">
+            <div className="flex flex-col gap-3 pt-3 sm:flex-row">
               <button 
                 type="submit" 
                 disabled={loading || !file}
@@ -263,12 +263,12 @@ export default function AdminHeroVideoPage() {
 
       {/* Video Preview */}
       <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-        <div className="bg-gradient-to-r from-gray-50 to-slate-50 px-8 py-6 border-b border-gray-100">
+        <div className="bg-gradient-to-r from-gray-50 to-slate-50 px-4 py-4 border-b border-gray-100 sm:px-8 sm:py-6">
           <h2 className="text-2xl font-bold text-gray-800">🎬 Vista Previa</h2>
           <p className="text-gray-600 mt-1">Así se verá tu video en la página principal</p>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {videoUrl ? (
             <div className="relative">
               {/* Video container */}

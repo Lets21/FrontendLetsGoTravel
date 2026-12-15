@@ -275,15 +275,15 @@ export default function AdminDestinationsPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="max-w-7xl mx-auto space-y-6 p-6">
+      <div className="max-w-7xl mx-auto space-y-4 p-0 sm:space-y-6 sm:p-6">
         {/* Header mejorado */}
-        <div className="bg-white border border-slate-200 rounded-xl p-8 shadow-lg backdrop-blur-sm">
-          <div className="flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-lg backdrop-blur-sm sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-3xl font-semibold text-slate-900 mb-2 tracking-tight">Gestión de Destinos</h1>
+              <h1 className="text-xl font-semibold text-slate-900 mb-1 tracking-tight sm:mb-2 sm:text-3xl">Gestión de Destinos</h1>
             <p className="text-sm text-slate-600">Administra los paquetes turísticos de tu agencia</p>
             </div>
-            <div className="bg-slate-800 text-white rounded-lg px-4 py-3 text-center min-w-[140px] shadow-sm">
+            <div className="bg-slate-800 text-white rounded-lg px-4 py-3 text-center sm:min-w-[140px] shadow-sm">
               <div className="text-2xl font-semibold">{destinations.length}</div>
               <div className="text-xs opacity-90 uppercase tracking-wide">Destinos activos</div>
             </div>
@@ -315,8 +315,8 @@ export default function AdminDestinationsPage() {
 
         {/* Formulario mejorado */}
         <div className="bg-white rounded-lg shadow-md border border-slate-200 overflow-hidden">
-          <div className="bg-slate-800 text-white px-8 py-6">
-            <h2 className="text-2xl font-semibold tracking-tight mb-1">
+          <div className="bg-slate-800 text-white px-4 py-4 sm:px-8 sm:py-6">
+            <h2 className="text-lg font-semibold tracking-tight mb-1 sm:text-2xl">
               {editingId ? "Editar Destino" : "Nuevo Destino"}
             </h2>
             <p className="text-slate-200 text-sm">
@@ -324,8 +324,8 @@ export default function AdminDestinationsPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="p-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
               {/* Información básica */}
               <div className="space-y-8">
                 <h3 className="text-lg font-semibold text-slate-900 border-l-4 border-slate-700 pl-4 tracking-tight">
@@ -463,7 +463,7 @@ export default function AdminDestinationsPage() {
           </div>
 
           {/* Botones de acción */}
-          <div className="mt-8 flex items-center justify-end gap-4 pt-6 border-t border-slate-200">
+          <div className="mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:mt-8 sm:flex-row sm:items-center sm:justify-end sm:gap-4 sm:pt-6 [&>button]:justify-center [&>button]:py-3 sm:[&>button]:py-2">
             {editingId && (
               <button
                 type="button"
@@ -509,7 +509,7 @@ export default function AdminDestinationsPage() {
 
       {/* Lista de destinos */}
       <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-        <div className="bg-gradient-to-r from-slate-100 to-slate-50 border-b-2 border-slate-200 px-10 py-6">
+        <div className="bg-gradient-to-r from-slate-100 to-slate-50 border-b-2 border-slate-200 px-4 py-4 sm:px-10 sm:py-6">
           <h2 className="text-2xl font-black text-slate-900 tracking-tight">Destinos Registrados</h2>
           <p className="text-slate-600 mt-2 font-semibold text-lg">Gestiona tu catálogo de paquetes turísticos</p>
         </div>
@@ -533,8 +533,8 @@ export default function AdminDestinationsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
+            <table className="block w-full md:table">
+              <thead className="hidden md:table-header-group">
                 <tr className="bg-slate-100 border-b-2 border-slate-200">
                   <th className="px-6 py-4 text-left text-xs font-black text-slate-900 uppercase tracking-wider">Imagen</th>
                   <th className="px-6 py-4 text-left text-xs font-black text-slate-900 uppercase tracking-wider">Destino</th>
@@ -545,7 +545,7 @@ export default function AdminDestinationsPage() {
                   <th className="px-6 py-4 text-center text-xs font-black text-slate-900 uppercase tracking-wider">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="block divide-y divide-slate-200 md:table-row-group">
                 {destinations.map((dest) => (
                   <tr 
                     key={dest._id} 
@@ -554,14 +554,14 @@ export default function AdminDestinationsPage() {
                     onDragOver={handleDragOver}
                     onDrop={(e) => handleDrop(e, dest._id)}
                     onDragEnd={handleDragEnd}
-                    className={`hover:bg-slate-50 transition-all cursor-move ${
+                    className={`flex flex-wrap items-center gap-x-3 gap-y-2 p-3 hover:bg-slate-50 transition-all cursor-move md:table-row md:p-0 ${
                       draggedId === dest._id 
                         ? "bg-blue-100 opacity-50" 
                         : ""
                     }`}
                   >                    {/* Imagen pequeña */}
-                    <td className="px-6 py-4">
-                      <div className="w-20 h-20 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
+                    <td className="px-0 py-0 md:px-6 md:py-4">
+                      <div className="h-16 w-16 rounded-lg overflow-hidden md:h-20 md:w-20 bg-slate-100 flex-shrink-0">
                         {dest.imageUrl ? (
                           <img
                             src={dest.imageUrl}
@@ -579,32 +579,32 @@ export default function AdminDestinationsPage() {
                     </td>
 
                     {/* Nombre */}
-                    <td className="px-6 py-4">
+                    <td className="min-w-0 flex-1 basis-[calc(100%-6rem)] px-0 py-0 md:basis-auto md:px-6 md:py-4">
                       <h3 className="text-sm font-black text-slate-900 tracking-tight">{dest.name}</h3>
                     </td>
 
                     {/* País */}
-                    <td className="px-6 py-4">
+                    <td className="px-0 py-0 md:px-6 md:py-4">
                       <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">{dest.country}</span>
                     </td>
 
                     {/* Descripción */}
-                    <td className="px-6 py-4">
+                    <td className="hidden px-0 py-0 md:table-cell md:px-6 md:py-4">
                       <p className="text-xs text-slate-600 line-clamp-2">{dest.description}</p>
                     </td>
 
                     {/* Precio */}
-                    <td className="px-6 py-4 text-center">
+                    <td className="px-0 py-0 text-center md:px-6 md:py-4">
                       <span className="inline-block px-3 py-1 bg-green-100 text-green-800 text-sm font-black rounded">${dest.price}</span>
                     </td>
 
                     {/* Duración */}
-                    <td className="px-6 py-4 text-center">
+                    <td className="px-0 py-0 text-center md:px-6 md:py-4">
                       <span className="text-xs font-bold text-slate-700">{dest.duration}</span>
                     </td>
 
                     {/* Acciones */}
-                    <td className="px-6 py-4">
+                    <td className="ml-auto px-0 py-0 md:ml-0 md:px-6 md:py-4">
                       <div className="flex gap-2 justify-center">
                         <button
                           onClick={() => handleEdit(dest)}

@@ -78,16 +78,16 @@ export default function ContactsAdminPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
+    <div className="max-w-7xl mx-auto space-y-5 sm:space-y-8">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 rounded-2xl p-8 text-white">
-        <div className="flex items-center justify-between">
+      <div className="bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 rounded-2xl p-4 text-white sm:p-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-4xl font-bold mb-2">Mensajes de Contacto</h1>
+            <h1 className="mb-1 text-2xl font-bold sm:mb-2 sm:text-4xl">Mensajes de Contacto</h1>
             <p className="text-blue-100 font-medium">Gestiona las consultas de tus clientes</p>
           </div>
-          <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4">
-            <div className="text-3xl font-bold">{contacts.length}</div>
+          <div className="flex items-center gap-3 self-start rounded-xl bg-white/20 p-3 backdrop-blur-sm sm:block sm:p-4">
+            <div className="text-2xl font-bold sm:text-3xl">{contacts.length}</div>
             <div className="text-sm text-blue-100">Mensajes totales</div>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function ContactsAdminPage() {
                 onClick={() => setSelectedContact(contact)}
               >
                 {/* Header de la card */}
-                <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-6 border-b border-gray-100">
+                <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-4 border-b border-gray-100 sm:p-6">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center">
@@ -143,7 +143,7 @@ export default function ContactsAdminPage() {
                 </div>
 
                 {/* Contenido */}
-                <div className="p-6 space-y-4">
+                <div className="p-4 space-y-4 sm:p-6">
                   {/* Información de contacto */}
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
@@ -226,10 +226,10 @@ export default function ContactsAdminPage() {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
             {/* Header del modal */}
-            <div className="bg-gradient-to-r from-blue-600 to-teal-600 text-white p-6">
+            <div className="bg-gradient-to-r from-blue-600 to-teal-600 text-white p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-2xl font-bold">{selectedContact.name}</h2>
+                  <h2 className="text-xl font-bold sm:text-2xl">{selectedContact.name}</h2>
                   <p className="text-blue-100">{selectedContact.subject}</p>
                 </div>
                 <button
@@ -242,7 +242,7 @@ export default function ContactsAdminPage() {
             </div>
 
             {/* Contenido del modal */}
-            <div className="p-6 space-y-6 max-h-[calc(90vh-120px)] overflow-y-auto">
+            <div className="p-4 space-y-6 max-h-[calc(90vh-120px)] overflow-y-auto sm:p-6">
               {/* Información de contacto */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-4">
@@ -308,7 +308,7 @@ export default function ContactsAdminPage() {
               </div>
 
               {/* Acciones */}
-              <div className="flex gap-4 pt-4">
+              <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:gap-4">
                 <a
                   href={`mailto:${selectedContact.email}?subject=Re: ${selectedContact.subject}&body=Hola ${selectedContact.name},%0A%0AGracias por contactarnos. En relación a tu consulta:`}
                   className="flex-1 bg-gradient-to-r from-blue-500 to-teal-500 hover:from-blue-600 hover:to-teal-600 text-white px-6 py-3 rounded-xl transition-all duration-300 font-semibold text-center"

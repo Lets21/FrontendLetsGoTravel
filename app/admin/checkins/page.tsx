@@ -194,7 +194,7 @@ export default function CheckinsAdminPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Check-ins</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Check-ins</h1>
           <p className="text-slate-500">Recordatorios de check-in de los pasajeros</p>
         </div>
         <div className="rounded-xl bg-white px-5 py-3 shadow">
@@ -203,7 +203,7 @@ export default function CheckinsAdminPage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl bg-white p-6 shadow">
+      <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl bg-white p-4 shadow sm:p-6">
         <h2 className="text-lg font-bold">{editingId ? "Editar vuelo" : "Nuevo vuelo"}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {field("passenger", "Pasajero *", { required: true })}
@@ -233,7 +233,7 @@ export default function CheckinsAdminPage() {
             <option key={a} value={a} />
           ))}
         </datalist>
-        <div className="flex gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <button type="submit" disabled={saving} className="rounded-lg bg-amber-400 px-5 py-2 font-bold text-black hover:bg-amber-500 disabled:opacity-50">
             {saving ? "Guardando..." : editingId ? "Guardar cambios" : "Agregar"}
           </button>
@@ -259,8 +259,8 @@ export default function CheckinsAdminPage() {
       ) : (
         <ul className="space-y-3">
           {rows.map((c) => (
-            <li key={c._id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow">
-              <div className="min-w-0 space-y-1">
+            <li key={c._id} className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:p-5">
+              <div className="min-w-0 space-y-1 break-words">
                 <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${STATUS[c.status].style}`}>
                   {STATUS[c.status].label}
                 </span>
